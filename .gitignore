@@ -1,0 +1,9 @@
+android/release.jks
+android/keystore-password.txt
+*.jks
+*.apk
+*.idsig
+android/build/
+android/assets/
+lib/node_modules/
+test/out/

@@ -1,0 +1,6 @@
+import { createRequire } from 'module'; const { chromium } = createRequire(new URL('../lib/x.js', import.meta.url))('playwright-core');
+const win = (x, y, c) => `<rect x="${x}" y="${y}" width="58" height="66" rx="5" fill="${c}"/>`, Y = '#F5C04E', D = '#0C2D27';
+const mark = s => `<g transform="translate(256 256) scale(${s}) translate(-256 -256)"><rect x="112" y="112" width="288" height="26" rx="7" fill="#F4F7F5"/><rect x="128" y="138" width="256" height="262" fill="#2F7466"/>${win(152, 164, Y)}${win(227, 164, Y)}${win(302, 164, D)}${win(152, 252, Y)}${win(302, 252, Y)}<path d="M223 400V272a5 5 0 0 1 5-5h56a5 5 0 0 1 5 5v128z" fill="#F4F7F5"/><circle cx="276" cy="338" r="6" fill="#123F37"/></g>`;
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+for (const [f, z, s, bg] of [['drawable-xxxhdpi/ic_fg', 432, .8, ''], ['mipmap-xxxhdpi/ic_launcher', 192, 1.1, 1], ['mipmap-xhdpi/ic_launcher', 96, 1.1, 1]]) { const p = await b.newPage({ viewport: { width: z, height: z } }); await p.setContent(`<body style="margin:0"><svg width="${z}" height="${z}" viewBox="0 0 512 512">${bg ? '<rect width="512" height="512" rx="110" fill="#123F37"/>' : ''}${mark(s)}</svg>`); await p.screenshot({ path: new URL(`res/${f}.png`, import.meta.url).pathname, omitBackground: true }); }
+await b.close();
